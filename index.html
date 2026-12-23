@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shivam Kumar | Full-stack and GenAI developer</title>
+<meta name="description" content="Portfolio of Shivam Kumar, full-stack and GenAI developer at NIT Sikkim. Projects, freelance work and contact.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shivam Kumar | Full-stack and GenAI developer">
+<meta property="og:description" content="Ride a 3D ropeway through my projects: HackOrbit, Webrova, AdWall India and DukaanAI.">
+<meta property="og:image" content="/img/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c2a63">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<style>
+/* Ropeway up the Sikkim Himalaya at dawn: sky blue, snow, one rhododendron-red cabin */
+:root{color-scheme:light;--sky:#123f8c;--deep:#0c2a63;--ink:#0d1f45;--snow:#fff;--red:#d3163f;--peach:#f9cdbd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.5 "Anek Latin","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #ffd23e;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:4px 22px;border:0;border-radius:6px;background:var(--red);color:#fff;font:700 17px/1.2 "Anek Latin","Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn.wa{background:#0b7a43;color:#fff;gap:9px}
+</style>
+</head>
+<body>
+
+<style>
+#sky{position:fixed;inset:56px 0 auto;height:calc(100lvh - 56px);background:linear-gradient(#1448a6,#5a90e2 34%,#ffb596 60%,#ffd3a6 76%)}
+#sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+header{position:fixed;z-index:5;inset:0 0 auto;background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+header a:hover{text-decoration:underline}
+header b{font-weight:800;font-stretch:118%}
+nav{display:flex;gap:clamp(12px,3vw,32px)}
+#nite{position:absolute;inset:0;opacity:0;background:linear-gradient(#050d2b,#152a68 50%,#41528f 76%)}
+#nite{overflow:hidden}#nite s{position:absolute;left:78%;top:4%;width:150px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));opacity:0;animation:shoot 9s linear infinite}
+#nite s:nth-child(2){left:52%;top:1%;animation-delay:3.4s}#nite s:nth-child(3){left:94%;top:12%;animation-delay:6.1s}
+@keyframes shoot{0%{opacity:0;transform:rotate(-24deg) translateX(0)}1.5%{opacity:1}9%{opacity:0;transform:rotate(-24deg) translateX(-520px)}100%{opacity:0;transform:rotate(-24deg) translateX(-520px)}}
+#night{position:fixed;z-index:4;right:max(16px,2vw);bottom:16px;box-shadow:0 6px 0 rgba(5,13,43,.4)}
+#night.off{visibility:hidden}
+@media(max-width:760px){#night{top:66px;bottom:auto;right:12px;min-height:44px;padding:4px 14px;font-size:16px}#night span{display:none}}
+.flap{display:flex;gap:3px;margin-top:20px;padding:7px;border:0;border-radius:6px;background:#07163a;cursor:pointer;width:max-content;max-width:100%}
+.flap span{position:relative;display:grid;place-items:center;width:clamp(27px,3.3vw,42px);height:clamp(42px,5vw,62px);border-radius:3px;background:linear-gradient(#26407f 49%,#07163a 49% 51%,#1c3370 51%);color:#fff;font:700 clamp(25px,3.2vw,40px)/1 "Anek Latin","Segoe UI",sans-serif}
+.flap span.fl{animation:flap .16s linear}
+@keyframes flap{0%{transform:perspective(200px) rotateX(-80deg)}100%{transform:none}}
+main{position:relative;z-index:1}
+#ride{touch-action:pan-y;cursor:grab}
+#ride.held{cursor:grabbing;user-select:none}
+.hero{min-height:100svh;background:linear-gradient(90deg,rgba(12,42,99,.9),rgba(12,42,99,.72) 34%,rgba(12,42,99,0) 60%);-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent);padding-top:clamp(96px,17vh,170px);color:#fff}
+.hero h1{font-size:clamp(46px,7.6vw,96px);line-height:.94;max-width:6em}
+.hero p{max-width:25em;margin-top:18px;font-size:clamp(18px,1.7vw,21px);font-weight:500}
+.hero .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero .hint{font-size:16px;margin-top:20px}
+@media(max-width:760px){header b{display:none}nav{flex:1;justify-content:space-between}}
+@media(min-width:561px) and (max-width:1000px){.hero p{max-width:46vw}.hero .go{max-width:46vw}}
+@media(max-width:560px){.hero{padding-top:84px;background:linear-gradient(rgba(12,42,99,.9),rgba(12,42,99,.76) 60%,rgba(12,42,99,0) 74%)}.hero h1{font-size:clamp(46px,14vw,72px)}.hero .hint{margin-top:14px}}
+</style>
+<div id="sky" aria-hidden="true"><i id="nite"><s></s><s></s><s></s></i></div>
+<button class="btn alt" id="night" type="button" aria-pressed="false">Night<span>&nbsp;ride</span></button>
+<header><div class="wrap"><a href="#top"><b>Shivam Kumar</b></a><nav aria-label="Main"><a href="#projects">Projects</a><a href="#freelance">Freelance</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></div></header>
+
+<main id="top">
+<div id="ride">
+<section class="hero stop"><div class="wrap">
+<h1>Shivam Kumar</h1>
+<button class="flap" id="flap" type="button" aria-label="Full-stack, GenAI, backend and freelance developer. Flip the board"></button>
+<p>developer at NIT Sikkim. I turn ideas into working software, from full-stack platforms to AI agents.</p>
+<div class="go"><a class="btn" href="#projects">See projects</a><a class="btn alt" href="#freelance">Hire me</a></div>
+<p class="hint">Scroll to ride the ropeway. Drag sideways to turn each station.</p>
+</div></section>
+
+<style>
+.st{min-height:165svh;display:flex;align-items:center}
+.st .wrap{width:100%}
+#me{display:block;width:180px;margin-top:18px}#me[hidden]{display:none}
+.st article{width:min(520px,47%);background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 18px 0 -10px rgba(12,42,99,.35);cursor:auto}
+.st{--c:var(--deep)}.st .btn:not(.alt,.wa){background:var(--b,var(--red))}
+.st h2{background:var(--c);color:#fff;padding:20px 24px 14px;font-size:clamp(32px,3.6vw,46px)}
+.st .in{padding:18px 24px 24px}
+.st .in>p:first-child{font-size:20px;line-height:1.35;font-weight:700}
+.st ul{margin:14px 0 0;padding-left:1.1em}
+.st li{margin-top:7px}.st li::marker{color:var(--red)}
+.st .tech{margin-top:14px;font-size:15px;color:#42527a}
+.st .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.st .btn.alt{box-shadow:inset 0 0 0 2px var(--ink)}
+.st dl{display:grid;gap:12px}
+.st dl div{display:grid;grid-template-columns:6.6em 1fr;gap:12px;align-items:start}
+.st dt{font-size:30px;line-height:1.05;font-weight:800;color:var(--red);font-stretch:90%;white-space:nowrap}
+@media(max-width:760px){.st{min-height:0;align-items:end;padding:66svh 0 34svh}.st article{width:100%}.st dl div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="st stop" id="about"><div class="wrap"><article>
+<h2>Hi, I’m Shivam</h2><div class="in">
+<p>I build end-to-end products and like the parts most people don’t see: the APIs, queues and agents behind them.</p>
+<ul><li>Full-stack products with login, payments and real-time features.</li><li>GenAI systems: RAG pipelines, multi-agent workflows and semantic search.</li><li>Backends on Node.js, Redis and MongoDB, shipped with Docker and CI/CD.</li><li>Second-year computer science student at NIT Sikkim, class of 2029.</li></ul>
+<div class="go"><a class="btn" href="https://github.com/shivamkumar0502">GitHub</a><a class="btn alt" href="https://www.linkedin.com/in/shivam-kumar-b8320437b/">LinkedIn</a></div>
+<img id="me" src="img/shivam.webp" alt="Shivam Kumar" hidden>
+<span hidden><img id="bust" alt="" src="img/shivam-bust.webp"><img id="s0" alt="" src="img/hackorbit.webp"><img id="s1" alt="" src="img/webrova.webp"><img id="s2" alt="" src="img/adwall.webp"><img id="s3" alt="" src="img/dukaanai.webp"></span>
+</div></article></div></section>
+<div id="projects">
+<section class="st stop" style="--c:#1c56c4;--b:#1c56c4"><div class="wrap"><article>
+<h2>HackOrbit</h2><div class="in">
+<p>A coding platform in the style of LeetCode, with live interviews built in.</p>
+<ul><li>Runs and checks code in real time through the Judge0 API.</li><li>Interview rooms combine video, audio and a shared coding environment.</li><li>JWT and cookie login, with Redis token blacklisting for secure logout.</li><li>REST APIs for problems, submissions, leaderboards, AI chat and profiles.</li></ul>
+<p class="tech">React, Node.js, Express, MongoDB, Redis</p>
+<div class="go"><a class="btn" href="https://hackorbit-9izw.onrender.com/">Open HackOrbit</a><a class="btn alt" href="https://github.com/shivamkumar0502/hackorbit">Code</a></div>
+</div></article></div></section>
+
+<section class="st stop" style="--c:#2f6130;--b:#2f6130"><div class="wrap"><article>
+<h2>Webrova</h2><div class="in">
+<p>Describe a website in plain language and 27 AI agents build it.</p>
+<ul><li>Planner, Architect, Coder, Reviewer and Debugger agents hand work to each other.</li><li>Generates frontend, backend and database code, ready to deploy.</li><li>Runs and tests generated code inside Docker sandboxes.</li><li>Orchestrated with LangChain and LangGraph.</li></ul>
+<p class="tech">Node.js, Express, React, Docker, LangChain, LangGraph, MongoDB/SQL, Redis, Socket.io</p>
+<div class="go"><a class="btn" href="https://webrova-builder.onrender.com/">Open Webrova</a><a class="btn alt" href="https://github.com/shivamkumar0502/webrova">Code</a></div>
+</div></article></div></section>
+
+<section class="st stop" style="--c:#bf430b;--b:#bf430b"><div class="wrap"><article>
+<h2>AdWall India</h2><div class="in">
+<p>A marketplace for booking hoardings and other outdoor ads, in 10+ formats.</p>
+<ul><li>Razorpay escrow pays owners only after the client approves, less a 10% commission.</li><li>“Addy”, a Gemini chatbot, answers with real-time hoarding data.</li><li>Live chat, availability calendar, coupons, GST invoices and admin reports.</li><li>Booking alerts by SMS, email and WhatsApp.</li></ul>
+<p class="tech">React, Node.js, Express, MongoDB, Socket.io, Razorpay, Gemini API, Twilio, Cloudinary, Docker, Nginx, GitHub Actions</p>
+<div class="go"><a class="btn" href="https://adwallindia.com/">Open AdWall India</a><a class="btn alt" href="https://github.com/shivamkumar0502/addwallindia">Code</a></div>
+</div></article></div></section>
+
+<section class="st stop" style="--c:#0a6a55;--b:#0a6a55"><div class="wrap"><article>
+<h2>DukaanAI</h2><div class="in">
+<p>Shop owners run stock, billing and udhaar by sending a WhatsApp message.</p>
+<ul><li>AI reads the intent of each message and updates the shop’s records.</li><li>Real-time analytics dashboards and low-stock alerts.</li><li>PDF invoices, customer credit, subscriptions and payments.</li><li>Mobile-first, with JWT login and protected routes.</li></ul>
+<p class="tech">React, Node.js, Express, MongoDB, WhatsApp Cloud API, Razorpay, Recharts</p>
+<div class="go"><a class="btn" href="https://dukaanai-frontend.vercel.app/">Open DukaanAI</a><a class="btn alt" href="https://github.com/shivamkumar0502/dukaanai-frontend">Code</a></div>
+</div></article></div></section>
+</div>
+
+<style>
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pick button{min-height:44px;padding:4px 14px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font:600 16px/1.2 "Anek Latin","Segoe UI",sans-serif;cursor:pointer}
+.pick [aria-pressed=true]{background:var(--ink);color:#fff}
+.tick{margin-top:16px;padding:16px 26px;background:#ffd23e;-webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.tick h3{font-size:24px}.tick p{margin-top:6px}
+.tick.tk{animation:tick .35s ease-out}@keyframes tick{0%{transform:translateY(-14px) rotate(-1.5deg)}100%{transform:none}}
+@media(min-width:761px){.tick{min-height:158px}}
+</style>
+<section class="st stop" id="freelance"><div class="wrap"><article>
+<h2>Freelance desk</h2><div class="in">
+<p>Need something built? Pick a ticket and send it to me.</p>
+<div class="pick" id="pick" role="group" aria-label="What do you need?"></div>
+<div class="tick" id="tick" aria-live="polite"><h3></h3><p></p><p></p></div>
+<div class="go"><a class="btn wa" id="wa" href="https://wa.me/919955950777?text=Hi%20Shivam%2C%20I%20saw%20your%20portfolio."><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path fill="currentColor" d="M8.6 7.6c.5-.5 1.1-.4 1.4.2l.6 1.4c.1.3 0 .6-.2.8l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.7-.6c.2-.2.5-.3.8-.1l1.4.7c.5.3.6.9.2 1.4-.6.8-1.5 1.1-2.5.8-2.6-.8-4.7-2.9-5.5-5.5-.3-1 0-1.9.8-2.5z"/></svg>Send on WhatsApp</a><a class="btn alt" id="send" href="mailto:shivamkumartek123@gmail.com">Email</a><button class="btn alt" id="copyreq" type="button">Copy</button></div>
+<p class="tech">Email: shivamkumartek123@gmail.com</p>
+</div></article></div></section>
+
+<section class="st stop" id="summit"><div class="wrap"><article>
+<h2>Achievements</h2><div class="in"><dl>
+<div><dt>Rank 3</dt><dd>OCTAVATE 2026 hackathon, IIT Guwahati, for <b>Sahayak</b>: a multilingual speech-to-speech AI assistant for Northeast India, built on RAG and semantic search. <a href="https://github.com/shivamkumar0502/ne-assistant">See the code</a></dd></div>
+<div><dt>Rank 1</dt><dd>in a DSA hackathon on Strikes, plus ranks 4 and 6 in two more.</dd></div>
+<div><dt>400+</dt><dd>DSA problems solved across LeetCode and Strikes.</dd></div>
+<div><dt>GSSoC</dt><dd>Open source contributor, GirlScript Summer of Code 2026.</dd></div>
+</dl></div></article></div></section>
+</div>
+
+<style>
+#more{background:linear-gradient(rgba(5,13,43,0),rgba(5,13,43,.66) 150px);color:#fff}
+.dep{margin-top:32px;border-top:3px solid #fff;text-shadow:0 1px 6px rgba(5,13,43,.8)}
+.dep div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr) 11.5em;gap:6px 32px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.34)}
+.dep h3{font-size:clamp(23px,2.6vw,32px)}
+.dep nav{gap:20px;flex:none;justify-content:flex-start}.dep a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#ffd23e}
+@media(max-width:760px){.dep div{grid-template-columns:1fr}}
+</style>
+<section class="band stop" id="more"><div class="wrap"><h2>More builds</h2><div class="dep">
+<div><h3>BoardTestify</h3><p>Test series for Bihar Board Class 10 and 12 students, in Hindi and English, with timed tests that autosave and resume.</p><nav aria-label="BoardTestify"><a href="https://boardtestify.com/">Open</a><a href="https://github.com/shivamkumar0502/boardtestify">Code</a></nav></div>
+<div><h3>Tomato Live</h3><p>Food delivery dispatch backend. In a load test on the live server, 100 riders delivered 300 of 300 orders with no double assignments.</p><nav aria-label="Tomato Live"><a href="https://tomato-live-itbh.onrender.com/ops">Open</a><a href="https://github.com/shivamkumar0502/tomato-live">Code</a></nav></div>
+<div><h3>NurseSathi</h3><p>Client project: a nursing exam test series with mock tests, ranks, detailed solutions, job alerts and a full admin panel.</p><p>Client work</p></div>
+<div><h3>Attendex</h3><p>Classroom attendance with QR invites, live check-ins, teacher review and CSV export. In pilot.</p><nav aria-label="Attendex"><a href="https://github.com/shivamkumar0502/Attendex">Code</a></nav></div>
+<div><h3>Qwen fine-tuning</h3><p>QLoRA fine-tune of Qwen2.5-1.5B-Instruct on Dolly 15K, compared with the base model on held-out data.</p><nav aria-label="Qwen fine-tuning"><a href="https://github.com/shivamkumar0502/qwen-qlora-finetuning">Code</a></nav></div>
+</div></div></section>
+
+<style>
+.band{position:relative;background:#fff;padding-block:clamp(56px,8vw,104px)}
+#skills{background:rgba(5,13,43,.66);color:#fff}
+.sk{margin-top:36px;display:grid;gap:30px}
+.sk div{position:relative;padding-left:12em;display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center}
+.sk dt{position:absolute;left:0;top:.5em;font-weight:700;font-size:20px}
+.sk dd{padding:11px 18px 9px;border-radius:9px;background:var(--k);color:var(--t);font-size:19px;line-height:1.3;font-weight:700;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 7px 0 var(--e);transition:transform .09s,box-shadow .09s;user-select:none}
+.sk dd:hover,.sk dd:active{transform:translateY(5px);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 2px 0 var(--e)}
+@media(max-width:700px){.sk div{padding-left:0}.sk dt{position:static;flex-basis:100%}.sk dd{font-size:17px;padding:9px 14px 7px}}
+</style>
+<section class="band stop" id="skills"><div class="wrap"><h2>Skills</h2><dl class="sk">
+<div style="--k:#ffd23e;--t:#0d1f45;--e:#c79a10"><dt>Languages</dt><dd>JavaScript</dd><dd>Python</dd><dd>C++</dd><dd>C</dd><dd>SQL</dd><dd>HTML</dd><dd>CSS</dd></div>
+<div style="--k:#1c56c4;--t:#fff;--e:#0f3684"><dt>Web</dt><dd>React</dd><dd>Next.js</dd><dd>Node.js</dd><dd>Express</dd><dd>REST APIs</dd><dd>Tailwind CSS</dd></div>
+<div style="--k:#d3163f;--t:#fff;--e:#8d0b28"><dt>AI and ML</dt><dd>LLMs</dd><dd>LangChain</dd><dd>RAG</dd><dd>Multi-agent</dd><dd>Agentic AI</dd><dd>Vector DBs</dd><dd>Graph DBs</dd><dd>Embeddings</dd></div>
+<div style="--k:#0a6a55;--t:#fff;--e:#054234"><dt>Data</dt><dd>MongoDB</dd><dd>MySQL</dd><dd>PostgreSQL</dd><dd>NoSQL</dd><dd>Redis</dd><dd>Pinecone</dd><dd>Neo4j</dd></div>
+<div style="--k:#8cc0ff;--t:#0d1f45;--e:#4a7fc4"><dt>Cloud and DevOps</dt><dd>AWS</dd><dd>Docker</dd><dd>Jenkins</dd><dd>GitHub Actions</dd><dd>CI/CD</dd><dd>Linux</dd><dd>Nginx</dd><dd>PM2</dd><dd>Vercel</dd><dd>Render</dd></div>
+<div style="--k:#e4ecfa;--t:#0d1f45;--e:#a9bbdc"><dt>Coursework</dt><dd>Data structures and algorithms</dd><dd>OOP</dd><dd>Operating systems</dd><dd>DBMS</dd></div>
+</dl></div></section>
+
+<style>
+#education{background:rgba(5,13,43,.6);color:#fff}
+.edu{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-top:22px}
+.edu h3{font-size:clamp(28px,3.8vw,46px);max-width:15em}.edu p{font-size:19px}
+.line{position:relative;margin-top:56px;padding-top:150px}
+.line .rope{position:absolute;inset:8px 0 auto;height:6px;border-radius:3px;background:rgba(255,255,255,.34)}
+.line .rope::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);border-radius:3px;background:linear-gradient(90deg,#ff5c79,#ffd23e);box-shadow:0 0 16px rgba(255,210,62,.75);transition:width 2.4s cubic-bezier(.3,.1,.2,1)}
+.line .cab{position:absolute;left:var(--p);top:11px;width:124px;margin-left:-62px;transition:left 2.4s cubic-bezier(.3,.1,.2,1);filter:drop-shadow(0 0 20px rgba(255,190,90,.55))}
+.line.wait .cab{left:62px}.line.wait .rope::after{width:62px}
+.line .cab svg{display:block;width:100%;animation:sway 3.4s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.line ol{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0;padding:0;list-style:none}
+.line li{position:relative;padding:18px 18px 16px;border-radius:8px;background:rgba(18,36,92,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);font-size:20px;font-weight:700}
+.line li span{display:block;font-weight:400;font-size:16px}
+.line li i{position:absolute;right:16px;top:16px;width:20px;height:28px;border-radius:3px;border:3px solid #93a6d6;background:#24356f}
+.line li i::before{content:"";position:absolute;left:1px;right:1px;top:-9px;height:4px;border-radius:2px;background:#93a6d6}
+.line li b{display:block;margin-top:12px;font-size:16px;color:#c4d2f5}
+.line li.done i,.line li.now i{border-color:#ffe6a8;background:#ffd23e;box-shadow:0 0 22px 5px rgba(255,200,80,.6)}
+.line li.done b{color:#ffd23e}
+.line li.now{background:var(--red);box-shadow:0 0 34px rgba(255,80,110,.5)}.line li.now b{color:#fff}
+@media(max-width:900px){.line ol{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.line li{padding:14px 12px;font-size:18px}.line li i{top:auto;bottom:13px;right:12px;width:17px;height:23px}}
+#contact{display:flex;align-items:start;min-height:calc(100svh - 64px);padding-block:clamp(84px,12vh,130px) 34svh;background:linear-gradient(rgba(5,13,43,.72),rgba(5,13,43,.4) 45%,rgba(5,13,43,0) 70%);color:#fff}
+#contact .wrap{width:100%}
+@media(max-width:760px){#contact{padding-block:76px 24svh}}
+#contact h2{font-size:clamp(33px,5vw,64px);max-width:12em}
+#contact .mail{display:inline-block;margin-top:22px;font-size:clamp(20px,3vw,34px);font-weight:700;overflow-wrap:anywhere}
+#contact .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+footer{position:relative;background:rgba(5,13,43,.78);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;min-height:64px;padding-block:8px}
+footer nav{flex:0 1 auto;flex-wrap:wrap;gap:0 24px;justify-content:flex-start}
+footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}footer a:hover{text-decoration:underline}
+</style>
+<section class="band stop" id="education"><div class="wrap"><h2>Education</h2><div class="edu"><h3>National Institute of Technology, Sikkim</h3><p>B.Tech in Computer Science and Engineering<br>August 2025 to June 2029</p></div>
+<div class="line" id="line" style="--p:36%"><div class="rope"></div><div class="cab" aria-hidden="true"><svg viewBox="0 0 124 136"><defs><clipPath id="win"><rect x="17" y="48" width="43" height="42" rx="3"/></clipPath></defs><path stroke="#dfe8ff" stroke-width="5" d="M62 2V34"/><rect x="42" y="0" width="40" height="9" rx="4" fill="#dfe8ff"/><rect x="5" y="32" width="114" height="8" rx="3" fill="#fff"/><rect x="9" y="40" width="106" height="92" rx="10" fill="#d3163f"/><rect x="17" y="48" width="43" height="42" rx="3" fill="#ffe2a0"/><rect x="64" y="48" width="43" height="42" rx="3" fill="#ffe2a0"/><image href="img/shivam-bust.webp" x="14" y="45" width="49" height="49" clip-path="url(#win)"/><path fill="#8d0b28" d="M9 95H115V99H9z"/><text x="62" y="121" text-anchor="middle" fill="#fff" font-weight="800" font-size="20" font-family="Anek Latin,Segoe UI,sans-serif">Shivam</text></svg></div>
+<ol><li><i></i>First year<span>2025 to 2026</span><b></b></li><li><i></i>Second year<span>2026 to 2027</span><b></b></li><li><i></i>Third year<span>2027 to 2028</span><b></b></li><li><i></i>Fourth year<span>2028 to 2029</span><b></b></li></ol></div></div></section>
+
+<section class="band stop" id="contact"><div class="wrap"><h2>Hiring an intern, or need something built?</h2>
+<a class="mail" href="mailto:shivamkumartek123@gmail.com">shivamkumartek123@gmail.com</a>
+<div class="go"><a class="btn wa" href="https://wa.me/919955950777?text=Hi%20Shivam%2C%20I%20saw%20your%20portfolio."><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path fill="currentColor" d="M8.6 7.6c.5-.5 1.1-.4 1.4.2l.6 1.4c.1.3 0 .6-.2.8l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.7-.6c.2-.2.5-.3.8-.1l1.4.7c.5.3.6.9.2 1.4-.6.8-1.5 1.1-2.5.8-2.6-.8-4.7-2.9-5.5-5.5-.3-1 0-1.9.8-2.5z"/></svg>WhatsApp</a><button class="btn alt" id="copy" type="button">Copy email</button><a class="btn alt" href="https://www.linkedin.com/in/shivam-kumar-b8320437b/">LinkedIn</a><a class="btn alt" href="https://github.com/shivamkumar0502">GitHub</a></div>
+</div></section>
+<footer><div class="wrap"><span>Shivam Kumar, NIT Sikkim</span><nav aria-label="Footer"><a href="#about">About</a><a href="#projects">Projects</a><a href="#freelance">Freelance</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#top">Ride back down</a></nav></div></footer>
+</main>
+
+<script src="three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const copier=(b,text,node,done)=>{const label=b.textContent;b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(text());b.textContent=done}
+  catch{const r=document.createRange();r.selectNodeContents(node());const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+  setTimeout(()=>b.textContent=label,2500)})};
+copier($('copy'),()=>'shivamkumartek123@gmail.com',()=>document.querySelector('.mail'),'Email copied');
+
+/* freelance tickets: name, what you get, proof */
+const JOBS=[
+ ['Website','A fast, mobile-first site for your business, school, clinic or shop.','Like NurseSathi, a client site with its own admin panel.'],
+ ['Web app','Logins, dashboards, payments and roles, built and deployed.','Like AdWall India, with client, owner and admin sides.'],
+ ['AI chatbot','A bot that answers from your own data, inside your site.','Like Addy, the Gemini assistant in AdWall India.'],
+ ['WhatsApp bot','Customers or staff send a message and the work gets done.','Like DukaanAI, which runs shop stock over WhatsApp.'],
+ ['Mobile app','An app that shares its backend with your website.','Like the BoardTestify student app, built with Expo.']];
+const pick=$('pick'),tick=$('tick');let job=0;
+pick.innerHTML=JOBS.map((j,i)=>`<button type="button" data-i="${i}">${j[0]}</button>`).join('');
+const req=()=>`Hi Shivam,\n\nI need: ${JOBS[job][0]}\nAbout my work: \nDeadline: \nBudget: \n`;
+const choose=i=>{job=i;[...pick.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  [...tick.children].forEach((e,k)=>e.textContent=JOBS[i][k]);tick.classList.remove('tk');void tick.offsetWidth;tick.classList.add('tk');
+  $('wa').href='https://wa.me/919955950777?text='+encodeURIComponent(req());
+  $('send').href='mailto:shivamkumartek123@gmail.com?subject='+encodeURIComponent('Freelance request: '+JOBS[i][0])+'&body='+encodeURIComponent(req());
+  dispatchEvent(new CustomEvent('job',{detail:JOBS[i][0]}))};
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.i)});choose(0);
+copier($('copyreq'),req,()=>tick,'Request copied');
+
+/* where I am in the degree today */
+{const a=+new Date(2025,7,1),b=+new Date(2029,5,30),d=new Date(),p=Math.min(1,Math.max(0,(d-a)/(b-a))),yr=Math.min(3,Math.max(0,d.getFullYear()-2025-(d.getMonth()<7)));
+ const at=(yr+Math.min(.92,Math.max(.08,(d-new Date(2025+yr,7,1))/31536e6)))/4;
+ $('line').style.setProperty('--p',(p<1?at*100:97)+'%');[...$('line').querySelectorAll('li')].forEach((l,i)=>{const k=p>=1||i<yr?'done':i===yr?'now':'';if(k)l.classList.add(k);l.querySelector('b').textContent={done:'Completed',now:'I’m here now'}[k]||'Coming up'});
+ if(!calm){const L=$('line');L.classList.add('wait');const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){L.classList.remove('wait');io.disconnect()}},{threshold:.35});io.observe(L)}}
+
+/* split-flap board */
+const flap=$('flap'),ROLES=['Full-stack','GenAI','Backend','Freelance'],AB='abcdefghiklmnoprstu-';
+let role=0,run=0;flap.innerHTML='<span aria-hidden="true"></span>'.repeat(10);
+const show=()=>{const w=ROLES[role].padEnd(10),id=++run;[...flap.children].forEach((c,i)=>{
+  if(calm||c.textContent===w[i].trim()&&run>1){c.textContent=w[i].trim();return}
+  let n=3+i;const f=()=>{if(id!==run)return;c.textContent=n?AB[(n*7+i*3)%20]:w[i].trim();c.classList.remove('fl');void c.offsetWidth;c.classList.add('fl');if(n-->0)setTimeout(f,65)};f()})};
+const next=()=>{role=(role+1)%ROLES.length;show()};show();
+let auto=calm?0:setInterval(()=>{if(scrollY<innerHeight*.6&&!document.hidden)next()},4200);
+flap.addEventListener('click',()=>{clearInterval(auto);next()});
+}
+</script>
+<script>
+if(window.THREE)try{
+const T=THREE,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sky=document.getElementById('sky'),ride=document.getElementById('ride');
+const R=new T.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+sky.append(R.domElement);
+const S=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,260);
+S.fog=new T.Fog(0xffc3a6,30,165);
+const hemi=new T.HemisphereLight(0xbcd6ff,0x5b6fa8,1.7);S.add(hemi);const lamp=new T.PointLight(0xffc06a,0,26,1.6);S.add(lamp);
+const sun=new T.DirectionalLight(0xffd2a0,3.3);
+sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0006;sun.shadow.normalBias=.04;
+Object.assign(sun.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:1,far:70});
+S.add(sun,sun.target);
+
+/* ---------- helpers ---------- */
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>(t=clamp(t),t*t*(3-2*t)),mix=(a,b,t)=>a+(b-a)*t;
+const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=ease(x-i),v=ease(y-j);return mix(mix(hash(i,j),hash(i+1,j),u),mix(hash(i,j+1),hash(i+1,j+1),u),v)};
+const ridge=(x,y)=>1-Math.abs(2*noise(x,y)-1);
+const mat=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.75,flatShading:true,...o});
+const RED=mat(0xd3163f),WHITE=mat(0xffffff),NAVY=mat(0x0c2a63),BLUE=mat(0x2f74d0),STEEL=mat(0x8b9bb8,{metalness:.3,roughness:.5}),YEL=mat(0xffc93c),WOOD=mat(0x8a5a3c);
+const add=(g,geo,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;g.add(o);return o};
+const box=(w,h,d)=>new T.BoxGeometry(w,h,d),cyl=(a,b,h,n=10)=>new T.CylinderGeometry(a,b,h,n);
+const redraw=[],lit=[];let photo,vill;
+const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;const go=()=>{const k=c.getContext('2d');k.clearRect(0,0,w,h);k.textAlign='center';k.textBaseline='middle';draw(k,w,h);t.needsUpdate=true};go();redraw.push(go);return t};
+const pic=id=>{const im=document.getElementById(id),t=new T.Texture(im);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;im.decode().then(()=>{t.needsUpdate=true;if(still)frame(0)}).catch(()=>{});return t};
+const F=(s,w=800)=>`${w} ${s}px "Anek Latin","Segoe UI",sans-serif`;
+const glow=[],face=(t,o={})=>{const m=new T.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.1,roughness:.7,...o});glow.push(m);return m};
+
+/* ---------- land ---------- */
+const SX=[0,24,48,72,96,120,146],RISE=.2,LAST=SX.length-1,TOP=SX[LAST];
+const SY=SX.map((x,i)=>x*RISE+(i===LAST?4:0));
+const land=(x,z)=>{
+  const far=ease((-z-9)/62);
+  let h=x*RISE+(noise(x*.16,z*.16)-.5)*2+far*mix(.35,1,ease((x+48)/45))*(Math.pow(ridge(x*.024+3.3,z*.026),1.7)*44+ridge(x*.075,z*.08)*9-4);
+  if(z>5)h-=(z-5)*.55;
+  SX.forEach((s,i)=>{const d=Math.hypot(x-s,z);h=mix(h,SY[i],1-ease((d-3.4)/(i===LAST?9:5)))});
+  return h};
+{
+  let g=new T.PlaneGeometry(316,130,250,104);g.rotateX(-Math.PI/2);g.translate(72,0,-46);
+  let p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const x=p.getX(i)+(hash(i,1)-.5)*.7,z=p.getZ(i)+(hash(i,2)-.5)*.7;p.setXYZ(i,x,land(x,z),z)}
+  g=g.toNonIndexed();g.computeVertexNormals();p=g.attributes.position;
+  const n=g.attributes.normal,col=new Float32Array(p.count*3),c=new T.Color();
+  for(let i=0;i<p.count;i+=3){
+    const x=p.getX(i),z=p.getZ(i),up=(p.getY(i)+p.getY(i+1)+p.getY(i+2))/3-x*RISE,k=hash(i,7),snow=up+n.getY(i)*9+k*3;
+    const top=x>TOP-12&&z>-14&&up>1.6;
+    c.set(snow>21||top?0xffffff:up>8?0x55709f:up>4.5?0x3f6f86:k>.5?0x2f7a62:0x37866b);
+    c.offsetHSL(0,0,(k-.5)*.035);
+    for(let j=0;j<3;j++)c.toArray(col,(i+j)*3)}
+  g.setAttribute('color',new T.BufferAttribute(col,3));
+  const m=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:1}));m.receiveShadow=true;S.add(m);
+}
+{ /* pines */
+  const spots=[];
+  for(let i=0;i<2200&&spots.length<640;i++){const x=-55+hash(i,11)*218,z=5-hash(i,12)*36;
+    if(SX.some(s=>Math.abs(x-s)<6.5&&z>-5)||x>TOP-14&&z>-16||z>1.5&&hash(i,4)>.3||noise(x*.1,z*.1)<.4)continue;
+    const y=land(x,z);if(y-x*RISE<7)spots.push([x,y,z,.7+hash(i,13)*.8])}
+  const a=new T.InstancedMesh(new T.ConeGeometry(.75,1.7,6),mat(0x14584a),spots.length),b=new T.InstancedMesh(new T.ConeGeometry(.52,1.4,6),mat(0x1d6e59),spots.length),o=new T.Object3D();
+  spots.forEach(([x,y,z,s],i)=>{o.scale.setScalar(s);o.rotation.y=i;o.position.set(x,y+.95*s,z);o.updateMatrix();a.setMatrixAt(i,o.matrix);o.position.y=y+1.8*s;o.updateMatrix();b.setMatrixAt(i,o.matrix)});
+  a.castShadow=b.castShadow=true;S.add(a,b);
+}
+let cloudM;const clouds=new T.Group();S.add(clouds);
+{const g=new T.IcosahedronGeometry(1,1),m=cloudM=new T.MeshStandardMaterial({color:0xffffff,emissive:0xffe3da,emissiveIntensity:.35,roughness:1,flatShading:true});
+ for(let i=0;i<14;i++){const c=new T.Group(),x=-45+i*16+hash(i,3)*8;
+  for(let j=0;j<5;j++){const o=new T.Mesh(g,m);o.position.set((j-2)*1.9,hash(i,j)*.8,hash(j,i)*1.5);const s=1.1+hash(i*3,j)*1.3;o.scale.set(s*1.5,s*.62,s);c.add(o)}
+  c.position.set(x,x*RISE+11+hash(i,8)*7,-24-hash(i,9)*16);clouds.add(c)}}
+
+/* ---------- ropeway ---------- */
+const CZ=-4.2,TW=[-34,-12,12,36,60,84,108,133,160];
+const cable=x=>{let i=0;while(i<TW.length-2&&x>TW[i+1])i++;const t=(x-TW[i])/(TW[i+1]-TW[i]);const Y=k=>k*RISE+9.4+(k>TOP-15?4.5:0);return mix(Y(TW[i]),Y(TW[i+1]),t)-Math.sin(Math.PI*clamp(t))*1.1};
+{const pts=[];for(let x=-60;x<=172;x+=1)pts.push(new T.Vector3(x,cable(x),CZ));
+ for(const dz of[0,-2.4]){const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>p.clone().setZ(CZ+dz))),460,.045,5),NAVY);S.add(m)}
+ TW.forEach(x=>{const g=new T.Group(),y0=land(x,CZ-1.2)-.5,y=cable(x);add(g,cyl(.16,.34,y-y0+.2,8),WHITE,0,(y+y0)/2,-1.2);add(g,box(.3,.24,3.1),RED,0,y+.12,-1.2);for(const d of[0,-2.4])add(g,box(1.3,.16,.16),STEEL,0,y-.02,d);g.position.set(x,0,CZ);S.add(g)})}
+const glass=[];
+const cabin=(m,name)=>{const g=new T.Group(),b=new T.Group();g.add(b);
+  add(b,box(.7,.16,.2),STEEL,0,.08,0);for(const x of[-.24,.24])add(b,cyl(.11,.11,.1,12),NAVY,x,.12,.13,Math.PI/2);
+  add(b,box(.09,1.15,.09),STEEL,0,-.55,0);add(b,box(1.3,.09,.09),STEEL,0,-1.12,0);
+  add(b,box(2.5,.12,1.5),WHITE,0,-1.24,0);add(b,box(2.7,.1,1.7),m,0,-1.34,0);
+  add(b,box(2.6,.95,1.6),m,0,-2.78,0);add(b,box(2.4,.14,1.4),NAVY,0,-3.3,0);
+  for(const x of[-1.24,0,1.24])for(const z of[-.74,.74])add(b,box(.12,.95,.12),m,x,-1.85,z);
+  const gm=new T.MeshStandardMaterial({color:0xcfe6ff,emissive:0xffb347,emissiveIntensity:0,transparent:true,depthWrite:false,opacity:.22,roughness:.1}),gl=new T.Mesh(box(2.44,.92,1.44),gm);glass.push(gm);gl.position.y=-1.85;b.add(gl);
+  add(b,box(2.64,.07,1.64),WHITE,0,-2.42,0);
+  if(name){const t=tex(512,160,(k,w,h)=>{k.fillStyle='#fff';k.font=F(118);k.fillText(name,w/2,h/2+8,w-20)});
+    for(const s of[1,-1]){const q=new T.Mesh(new T.PlaneGeometry(2.1,.66),new T.MeshStandardMaterial({map:t,transparent:true}));q.position.set(0,-2.86,.81*s);if(s<0)q.rotation.y=Math.PI;b.add(q)}
+    /* passenger with a laptop */
+    const me=new T.Mesh(new T.PlaneGeometry(1.12,1.12),new T.MeshBasicMaterial({map:pic('bust'),transparent:true,alphaTest:.3,fog:false,side:T.DoubleSide}));me.position.set(-.5,-1.93,.35);b.add(me);
+    add(b,box(.5,.04,.36),STEEL,.5,-2.2,.3);add(b,box(.04,.36,.42),STEEL,.76,-2.03,.3,0,0,-.25)}
+  g.userData.b=b;S.add(g);return g};
+const mine=cabin(RED,'Shivam'),others=[cabin(BLUE),cabin(YEL),cabin(WHITE),cabin(RED),cabin(YEL),cabin(BLUE)];
+
+/* ---------- stations ---------- */
+const st=SX.map((x,i)=>{const g=new T.Group();g.position.set(x,SY[i],0);S.add(g);
+  if(i<LAST){add(g,cyl(2.9,3.1,.3,8),WHITE,0,.1,0);add(g,cyl(2.5,2.5,.12,8),NAVY,0,.3,0)}
+  const s=new T.Group();g.add(s);return s});
+const spin=[];
+{ /* boarding platform: Shivam behind the counter, two lanterns */
+  const g=st[0];
+  const ph=new T.Texture(document.getElementById('me'));ph.colorSpace=T.SRGBColorSpace;ph.anisotropy=8;
+  const img=document.getElementById('me');img.decode().then(()=>{ph.needsUpdate=true;if(still)frame(0)}).catch(()=>{});
+  const pm=new T.MeshBasicMaterial({map:ph,transparent:true,alphaTest:.35,side:T.DoubleSide,fog:false}),man=new T.Mesh(new T.PlaneGeometry(3.1,3.1*img.naturalHeight/img.naturalWidth||4.9),pm);
+  man.position.set(0,3.6,.25);man.castShadow=true;g.add(man);photo=pm;
+  add(g,box(4.7,1.5,.5),NAVY,0,1.1,.75);add(g,box(4.95,.14,.75),WHITE,0,1.92,.75);
+  const q=new T.Mesh(new T.PlaneGeometry(4.3,1.12),face(tex(1024,268,(k,w,h)=>{k.fillStyle='#0c2a63';k.fillRect(0,0,w,h);k.fillStyle='#fff';k.font=F(128);k.fillText('NIT Sikkim ’29',w/2,h/2+8,w-70)})));q.position.set(0,1.1,1.01);g.add(q);
+  for(const x of[-2.05,2.05]){for(const a of[-.2,.2])for(const b of[-.2,.2])add(g,box(.05,.85,.05),STEEL,x+a,2.42,.75+b);add(g,box(.5,.06,.5),STEEL,x,2.87,.75);const m=new T.MeshStandardMaterial({color:0xfff0c8,emissive:0xffc06a,emissiveIntensity:.7});lit.push(m);add(g,box(.32,.72,.32),m,x,2.42,.75)}
+}
+{ /* hill village: tin roofs by day, lit windows by night */
+  const roofs=[RED,BLUE,YEL,mat(0x1f8a70)],wall=mat(0xfff3e2),win=new T.MeshStandardMaterial({color:0x3b5d92,emissive:0xffb84d,emissiveIntensity:0});vill=win;
+  const rg=new T.CylinderGeometry(.01,1.02,.62,4,1);rg.rotateY(Math.PI/4);
+  for(let i=0,n=0;i<400&&n<46;i++){const c=-20+Math.floor(hash(i,51)*8)*23,x=c+(hash(i,52)-.5)*20,z=-9-hash(i,53)*15;if(x>TOP-14||Math.abs(x+22)<7||SX.some(s=>Math.abs(x-s)<5.5))continue;const y=land(x,z);if(y-x*RISE>8)continue;n++;
+    const h=new T.Group();h.position.set(x,y,z);h.rotation.y=(hash(i,54)-.5)*.7;const s=.8+hash(i,55)*.5;h.scale.setScalar(s);
+    add(h,box(1.7,2.6,1.3),wall,0,-.1,0);const o=add(h,rg,roofs[i%4],0,1.5,0);o.scale.set(1.35,1,1.12);
+    for(const a of[-.45,.45]){const w=new T.Mesh(box(.36,.42,.05),win);w.position.set(a,.62,.66);h.add(w)}S.add(h)}
+}
+/* snow, sun and moon */
+const SN=still?0:420,snow=new T.BufferGeometry(),sp=new Float32Array(420*3);for(let i=0;i<420;i++){sp[i*3]=hash(i,61)*34;sp[i*3+1]=hash(i,62)*20;sp[i*3+2]=hash(i,63)*22}
+snow.setAttribute('position',new T.BufferAttribute(sp,3));
+const dot=(stops,z=128)=>{const c=document.createElement('canvas');c.width=c.height=z;const k=c.getContext('2d'),q=k.createRadialGradient(z/2,z/2,0,z/2,z/2,z/2);stops.forEach(([a,b])=>q.addColorStop(a,b));k.fillStyle=q;k.fillRect(0,0,z,z);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
+const flakes=new T.Points(snow,new T.PointsMaterial({size:.15,map:dot([[0,'#fff'],[.5,'rgba(255,255,255,.8)'],[1,'rgba(255,255,255,0)']],32),transparent:true,depthWrite:false,opacity:.85,fog:false}));flakes.frustumCulled=false;if(SN)S.add(flakes);
+const NF=150,fg=new T.BufferGeometry(),fp=new Float32Array(NF*3),f0=[];for(let i=0;i<NF;i++){const x=34+hash(i,71)*96,z=6-hash(i,72)*24;f0.push([x,land(x,z)+.8+hash(i,73)*3.4,z])}
+f0.forEach((p,i)=>fp.set(p,i*3));fg.setAttribute('position',new T.BufferAttribute(fp,3));
+const fly=new T.Points(fg,new T.PointsMaterial({size:.62,map:dot([[0,'#fff6c8'],[.22,'#ffdf70'],[.4,'rgba(255,205,80,.35)'],[1,'rgba(255,190,60,0)']],64),transparent:true,depthWrite:false,opacity:0,fog:false,blending:T.AdditiveBlending}));fly.frustumCulled=false;S.add(fly);
+const orb=(st,s)=>{const o=new T.Sprite(new T.SpriteMaterial({map:dot(st,256),transparent:true,depthWrite:false,fog:false}));o.scale.setScalar(s);S.add(o);return o};
+const sunny=orb([[0,'#fffbe6'],[.13,'#fff3c4'],[.16,'rgba(255,221,150,.62)'],[.45,'rgba(255,190,130,.22)'],[1,'rgba(255,180,130,0)']],78),moon=orb([[0,'#fdfbff'],[.2,'#e6ecff'],[.225,'rgba(190,208,255,.32)'],[1,'rgba(150,180,255,0)']],36);
+let printed=0,setJob;
+{ /* freelance desk: sign and ticket follow the chosen service */
+  const g=st[5];let job='Website';
+  add(g,box(4.6,2.9,.14),mat(0xffe1b3),0,1.9,-1.1);for(const x of[-2.2,2.2])add(g,cyl(.09,.09,3.3,8),STEEL,x,2.05,.9);
+  add(g,box(4.9,.18,2.5),RED,0,3.75,-.25);for(let i=0;i<9;i++)add(g,cyl(.27,.27,.08,12),i%2?WHITE:RED,-2.16+i*.54,3.63,1.02,Math.PI/2);
+  add(g,box(4.5,1.05,.6),NAVY,0,.95,.8);add(g,box(4.7,.12,.8),WHITE,0,1.53,.8);
+  /* laptop on the desk, posters on the wall */
+  add(g,box(.95,.05,.65),STEEL,-1.3,1.62,.8);add(g,box(.95,.62,.05),STEEL,-1.3,1.93,1.08,.2);
+  add(g,cyl(.13,.11,.28,10),YEL,-.55,1.73,.85);
+  [[-1.4,BLUE],[0,YEL],[1.4,RED]].forEach(([x,m])=>{add(g,box(1.15,.85,.05),WHITE,x,2.55,-1);add(g,box(1.15,.16,.06),m,x,2.9,-.99);add(g,box(.42,.4,.06),m,x-.26,2.5,-.985);for(let i=0;i<3;i++)add(g,box(.4,.05,.06),STEEL,x+.27,2.65-i*.14,-.985)});
+  const sg=face(tex(1024,230,(k,w,h)=>{k.fillStyle='#ffc93c';k.fillRect(0,0,w,h);k.fillStyle='#0c2a63';k.font=F(142);k.fillText(job,w/2,h/2+10,w-80)}));const d1=redraw.at(-1);
+  add(g,box(4.4,1,.16),[NAVY,NAVY,NAVY,NAVY,sg,NAVY],0,4.4,.85);
+  const tk=face(tex(420,560,(k,w,h)=>{k.fillStyle='#fff';k.fillRect(0,0,w,h);k.fillStyle='#d3163f';k.fillRect(0,0,w,130);k.fillStyle='#fff';k.font=F(74);k.fillText('Ticket',w/2,70);k.fillStyle='#0c2a63';k.font=F(72);const p=job.split(' ');p.forEach((s,i)=>k.fillText(s,w/2,h*.52+(i-(p.length-1)/2)*78));k.font=F(38,600);k.fillText('Shivam Kumar',w/2,h-60)})),d2=redraw.at(-1);
+  add(g,box(1.15,.34,.42),RED,1.2,1.76,.95);
+  const card=add(g,box(.96,1.2,.03),[WHITE,WHITE,WHITE,WHITE,tk,WHITE],1.2,2.3,1.02);
+  setJob=n=>{job=n;d1();d2();printed=0;if(still)frame(0)};
+  spin.push(t=>{printed=still?1:Math.min(1,printed+.03);card.position.y=1.3+ease(printed)*1.02;card.rotation.z=still?0:Math.sin(t*1.4)*.03});
+  addEventListener('job',e=>setJob(e.detail));
+}
+{ /* HackOrbit: planet with code in orbit */
+  const g=st[1];add(g,cyl(.5,.9,.7,8),STEEL,0,.7,0);
+  const pl=new T.Group();pl.position.y=2.9;g.add(pl);
+  add(pl,new T.IcosahedronGeometry(1.25,2),BLUE);for(let i=0;i<7;i++){const a=i*2.4,b=(hash(i,5)-.5)*2;add(pl,new T.IcosahedronGeometry(.3+hash(i,6)*.25,0),WHITE,Math.cos(a)*Math.cos(b)*1.12,Math.sin(b)*1.12,Math.sin(a)*Math.cos(b)*1.12)}
+  [['{ }',2.15,.35,RED],['</>',2.6,-.4,YEL]].forEach(([s,r,t,m],i)=>{const o=new T.Group();o.position.y=2.9;o.rotation.set(t,0,t*.6);g.add(o);
+    add(o,new T.TorusGeometry(r,.035,6,60),WHITE,0,0,0,Math.PI/2);const h=new T.Group();o.add(h);
+    const c=add(h,box(1,.72,.14),m,r,0,0);const q=face(tex(256,184,(k,w,hh)=>{k.fillStyle=i?'#ffc93c':'#d3163f';k.fillRect(0,0,w,hh);k.fillStyle=i?'#0c2a63':'#fff';k.font=F(120);k.fillText(s,w/2,hh/2+6)}));c.material=[m,m,m,m,q,q];
+    spin.push(t=>{h.rotation.y=t*(i?-.5:.7)+i*2.2;c.rotation.y=-h.rotation.y});});
+  spin.push(t=>pl.rotation.y=t*.2);
+}
+let agents;
+{ /* Webrova: 27 agents assembling one block */
+  const g=st[2],m=[RED,WHITE,BLUE,WHITE,YEL,WHITE,BLUE];agents=[];
+  for(let i=0;i<27;i++){const v=new T.Vector3(i%3-1,Math.floor(i/3)%3-1,Math.floor(i/9)-1),o=add(g,box(.96,.96,.96),m[Math.floor(hash(i,21)*7)]);
+    add(o,new T.SphereGeometry(.09,8,6),NAVY,-.17,.08,.49);add(o,new T.SphereGeometry(.09,8,6),NAVY,.17,.08,.49);agents.push([o,v])}
+}
+{ /* AdWall: hoarding */
+  const g=st[3];for(const x of[-1.5,1.5])add(g,cyl(.13,.16,3,8),STEEL,x,1.7,-.1);
+  add(g,box(5.4,2.7,.26),NAVY,0,4,0);add(g,box(5.4,.08,.7),STEEL,0,2.55,.35);
+  const t=tex(1024,512,(k,w,h)=>{k.fillStyle='#ffc93c';k.fillRect(0,0,w,h);k.fillStyle='#d3163f';k.beginPath();k.moveTo(w*.7,0);k.lineTo(w,0);k.lineTo(w,h);k.lineTo(w*.56,h);k.fill();k.textAlign='left';k.fillStyle='#0c2a63';k.font=F(148);k.fillText('Your ad',54,150);k.fillText('here',54,290);k.font=F(54,700);k.fillText('adwallindia.com',58,428);k.textAlign='center';k.fillStyle='#fff';k.font=F(104);k.fillText('Book',w*.815,h*.42);k.fillText('now',w*.815,h*.62)});
+  const q=new T.Mesh(new T.PlaneGeometry(5.1,2.42),face(t));q.position.set(0,4,.14);g.add(q);
+  for(const x of[-1.8,0,1.8]){add(g,box(.05,.05,.8),STEEL,x,5.5,.4);add(g,box(.44,.12,.22),WHITE,x,5.46,.82)}
+  const b=t=>{const c=new T.Mesh(new T.PlaneGeometry(5.1,2.42),NAVY);c.rotation.y=Math.PI;c.position.set(0,4,-.14);g.add(c)};b();
+}
+{ /* DukaanAI: corner shop and a WhatsApp-style message */
+  const g=st[4],cr=mat(0xffe1b3);
+  add(g,box(4,.2,2.6),STEEL,0,.42,0);add(g,box(4,2.7,.14),cr,0,1.85,-1.2);for(const x of[-1.93,1.93])add(g,box(.14,2.7,2.4),cr,x,1.85,-.05);
+  add(g,box(4.3,.16,2.8),NAVY,0,3.25,0);
+  add(g,box(3.7,.9,.55),WOOD,0,.95,.85);add(g,box(3.8,.09,.7),WHITE,0,1.44,.85);
+  for(let r=0;r<2;r++){add(g,box(3.6,.07,.4),WOOD,0,1.65+r*.75,-.9);for(let i=0;i<8;i++)add(g,i%3?cyl(.13,.13,.42,8):box(.3,.44,.24),[RED,YEL,BLUE,WHITE][(i+r)%4],-1.55+i*.44,1.9+r*.75,-.88)}
+  for(let i=0;i<3;i++)add(g,cyl(.17,.17,.4,10),[YEL,RED,WHITE][i],-1.4+i*.45,1.7,.85);
+  for(let i=0;i<8;i++)add(g,box(.52,.07,1.25),i%2?WHITE:RED,-1.82+i*.52,2.82,1.72,.42);
+  const sg=face(tex(1024,190,(k,w,h)=>{k.fillStyle='#0c2a63';k.fillRect(0,0,w,h);k.fillStyle='#fff';k.font=F(140);k.fillText('Dukaan',w/2,h/2+10)}));
+  add(g,box(4,.76,.14),[NAVY,NAVY,NAVY,NAVY,sg,NAVY],0,3.7,1.2);
+  const ph=new T.Group();ph.position.set(1.5,4.95,1.1);g.add(ph);
+  const mt=face(tex(640,300,(k,w,h)=>{k.fillStyle='#fff';k.fillRect(0,0,w,h);k.fillStyle='#0c2a63';k.font=F(76,700);k.fillText('2 kg sugar,',w/2,h*.33);k.fillText('add to udhaar',w/2,h*.67)}));
+  add(ph,box(2.3,1.08,.16),[WHITE,WHITE,WHITE,WHITE,mt,WHITE]);add(ph,new T.ConeGeometry(.2,.4,4),WHITE,-.75,-.68,0,Math.PI);
+  spin.push(t=>ph.position.y=4.95+Math.sin(t*1.6)*.1);
+}
+let flag;
+{ /* summit flag */
+  const g=st[LAST];for(let i=0;i<16;i++){const a=i*2.4,r=.2+(i%8)*.13;add(g,new T.DodecahedronGeometry(.5-(i>7?.12:0),0),i%3?STEEL:mat(0x55709f),Math.cos(a)*r*1.2,.25+(i>7?.5:0),Math.sin(a)*r*1.2,i,i)}
+  add(g,cyl(.07,.09,5.2,8),WHITE,0,2.8,0);add(g,new T.SphereGeometry(.15,10,8),YEL,0,5.45,0);
+  const t=tex(768,448,(k,w,h)=>{k.fillStyle='#d3163f';k.fillRect(0,0,w,h);k.fillStyle='#fff';k.font=F(150);k.fillText('Rank 3',w/2,h*.42);k.font=F(66,700);k.fillText('IIT Guwahati',w/2,h*.73)});
+  flag=add(g,new T.PlaneGeometry(3.4,1.98,16,6),face(t,{side:T.DoubleSide}),1.76,4.3,0);
+  flag.userData.p=flag.geometry.attributes.position.array.slice();
+}
+
+{ /* a phone at each project, showing the real site */
+  const rr=(w,h,q)=>{const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+q,y);s.lineTo(x+w-q,y);s.absarc(x+w-q,y+q,q,-Math.PI/2,0);s.lineTo(x+w,y+h-q);s.absarc(x+w-q,y+h-q,q,0,Math.PI/2);s.lineTo(x+q,y+h);s.absarc(x+q,y+h-q,q,Math.PI/2,Math.PI);s.lineTo(x,y+q);s.absarc(x+q,y+q,q,Math.PI,Math.PI*1.5);return s};
+  const body=new T.ExtrudeGeometry(rr(2.36,4.36,.3),{depth:.16,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:2,curveSegments:8}),scr=new T.ShapeGeometry(rr(2.2,4.14,.22),8);
+  {const u=scr.attributes.uv,p=scr.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,p.getX(i)/2.2+.5,p.getY(i)/4.14+.5)}
+  const dark=mat(0x11182c,{flatShading:false,metalness:.4,roughness:.35});
+  for(let i=0;i<4;i++){const g=st[i+1],art=new T.Group();while(g.children.length)art.add(g.children[0]);art.scale.setScalar(.7);art.position.set(-1.6,.12,-1);g.add(art);
+    const ph=new T.Group();ph.position.set(2,2.75,1.7);ph.rotation.set(-.05,.1,.03);g.add(ph);add(ph,body,dark);
+    const q=new T.Mesh(scr,new T.MeshBasicMaterial({map:pic('s'+i),fog:false}));q.position.z=.215;ph.add(q);
+    add(g,box(1.5,.34,.8),WHITE,2,.5,1.7);
+    spin.push(t=>ph.rotation.y=.1+(still?0:Math.sin(t*.7+i)*.09))}
+}
+
+/* ---------- camera follows the page ---------- */
+let W,H,phone,anchors=[],turn=0,turnV=0,cur=-1,pos=null;
+const stops=[...document.querySelectorAll('.stop')],END=stops.length-1,WIDE=END-3,more=document.getElementById('more');let glide=0,was=0;
+const measure=()=>{W=innerWidth;H=sky.clientHeight;phone=W<=760;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
+  anchors=stops.map((e,i)=>{if(!i)return 0;const c=e.querySelector('article'),r=(c||e).getBoundingClientRect(),y=r.top+scrollY;if(!c)return y-innerHeight*(i===END?.6:.3);return phone?y-innerHeight*.62:y+r.height/2-innerHeight/2})};
+const where=()=>{const y=scrollY;let i=0;while(i<anchors.length-1&&y>=anchors[i+1])i++;if(i===anchors.length-1)return i;return i+ease(((y-anchors[i])/(anchors[i+1]-anchors[i])-.2)/.6)};
+/* night ride */
+let nightTo=0,nt=0;const nb=document.getElementById('night'),nite=document.getElementById('nite');
+{const c=document.createElement('canvas');c.width=900;c.height=600;const k=c.getContext('2d');k.fillStyle='#fff';for(let i=0;i<230;i++){k.globalAlpha=.3+hash(i,31)*.7;k.beginPath();k.arc(hash(i,32)*900,hash(i,33)*600,.5+hash(i,34)*1.1,0,7);k.fill()}nite.style.backgroundImage=`url(${c.toDataURL()}),`+getComputedStyle(nite).backgroundImage;nite.style.backgroundSize='900px 600px,auto'}
+const C=(a,b)=>[new T.Color(a),new T.Color(b)],FOG=C(0xffc3a6,0x33447f),HEM=C(0xbcd6ff,0x5f7fd6),GRD=C(0x5b6fa8,0x1c2a5c),SUN=C(0xffd2a0,0x9fb9ff);
+const dusk=()=>{const n=ease(nt);nite.style.opacity=n;S.fog.color.lerpColors(...FOG,n);hemi.color.lerpColors(...HEM,n);hemi.groundColor.lerpColors(...GRD,n);sun.color.lerpColors(...SUN,n);
+  hemi.intensity=mix(1.7,.85,n);sun.intensity=mix(3.3,.8,n);lamp.intensity=n*70;cloudM.emissiveIntensity=mix(.35,.03,n);
+  glow.forEach(m=>m.emissiveIntensity=mix(.1,.62,n));glass.forEach(m=>{m.emissiveIntensity=n*1.1;m.opacity=mix(.22,.42,n)});lit.forEach(m=>m.emissiveIntensity=mix(.7,2.2,n));vill.emissiveIntensity=n*2.4;sunny.material.opacity=1-n;moon.material.opacity=n;fly.material.opacity=n*.95;fly.visible=n>.05};
+nb.addEventListener('click',()=>{nightTo=1-nightTo;nb.setAttribute('aria-pressed',!!nightTo);nb.firstChild.textContent=nightTo?'Day':'Night';if(still){nt=nightTo;t0=0;frame(0)}});
+const HX=-23;
+const view=i=>i>=WIDE?(x=>({x,y:x*RISE+17,z:phone?46:36,ty:x*RISE+(phone?14:13),ox:0,oy:0}))([112,94,77,60][i-WIDE]):i===0?{x:HX,y:cable(HX)-1.75,z:W<=560?11.5:W<1000?9:6.6,ty:cable(HX)-1.75,ox:W<=560?0:-.23,oy:W<=560?-.25:-.03}
+  :{x:SX[i-1],y:SY[i-1]+4.2,z:phone?22:17.5,ty:SY[i-1]+3.3,ox:phone?0:-.23,oy:phone?.2:0};
+const m2={x:0,y:0};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){m2.x=e.clientX/innerWidth-.5;m2.y=e.clientY/innerHeight-.5}});
+let held=null;
+ride.addEventListener('pointerdown',e=>{if(e.target.closest('article,a,button'))return;held=e.clientX;ride.classList.add('held')});
+addEventListener('pointermove',e=>{if(held===null)return;turn+=(e.clientX-held)*.009;turnV=0;held=e.clientX;if(still)frame(0)});
+for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{held=null;ride.classList.remove('held')});
+
+let mx=0,my=0,t0=0,start=null,wasFin=false;const sp0=sp.slice();
+const frame=(ms)=>{
+  const t=still?2:ms/1000,want=where();pos=pos===null||still?want:pos+(want-pos)*.12;
+  const i=Math.min(stops.length-2,Math.floor(pos)),k=pos-i,a=view(i),b=view(i+1),v={};for(const n in a)v[n]=mix(a[n],b[n],k);
+  const arc=Math.sin(Math.PI*k)*(i?3:0);
+  mx+=(m2.x-mx)*.06;my+=(m2.y-my)*.06;
+  if(start===null)start=t;const go=still?1:clamp((t-start)/2.8),far=(1-go)**3;
+  cam.position.set(v.x+mx*2.2-1.2-far*16,v.y-my*1.2+arc*.5+far*9,v.z+arc+far*20);cam.lookAt(v.x,v.ty,CZ*(1-clamp(pos)));
+  cam.setViewOffset(W,H,v.ox*W,v.oy*H,W,H);
+  sun.target.position.set(v.x,v.ty-2,-2);sun.position.set(v.x-13,v.ty+17,15);
+  const fin=pos>WIDE-.5,nTo=more.getBoundingClientRect().top<innerHeight*.75?1:nightTo;
+  if(nt!==nTo||!t0){t0=1;nt=still||Math.abs(nTo-nt)<.02?nTo:nt+Math.sign(nTo-nt)*.014;dusk()}
+  if(pos>WIDE-1||wasFin){const n=ease(nt),w=ease((pos-WIDE+.8)/.8);hemi.intensity=mix(mix(1.7,.85,n),1.9,w);sun.intensity=mix(mix(3.3,.8,n),1.5,w);lamp.intensity=n*70*(1-w);wasFin=pos>WIDE-1}
+  lamp.position.set(v.x+(pos<.5?1:0),v.ty+(pos<.5?1.2:2.2),pos<.5?1.5:6);
+    const sx=v.x+(pos<1?mix(-8,-34,clamp(pos)):-34+pos*2);sunny.position.set(sx,v.ty+(W<=760?26:22),-128);if(fin)moon.position.set(v.x+(phone?14:46),v.ty+(phone?44:30),-126);else moon.position.set(sx-7,v.ty+(W<=760?36:35),-126);
+  if(SN){const p=snow.attributes.position,bx=v.x-17,by=v.ty-9,w=(a,m)=>((a%m)+m)%m;for(let n=0;n<SN;n++)p.setXYZ(n,bx+w(sp0[n*3]+Math.sin(t*.5+n)*.7-bx-t*.5,34),by+w(sp0[n*3+1]-t*(.7+(n%5)*.13)-by,20),sp0[n*3+2]-14);p.needsUpdate=true}
+  if(fly.visible&&!still){const p=fg.attributes.position;f0.forEach(([x,y,z],n)=>p.setXYZ(n,x+Math.sin(t*.5+n*1.9)*1.3,y+Math.sin(t*.8+n)*.7,z+Math.cos(t*.4+n*2.3)*1.1));p.needsUpdate=true}
+  const near=Math.round(pos);if(near!==cur){cur=near;turn=0}
+  if(held===null&&!still)turn*=.985;
+  st.forEach((g,j)=>{const on=j+1===near;g.rotation.y+=((on?(j?turn:clamp(turn,-.7,.9)):0)-(j?.28:.12)+(still?0:Math.sin(t*.5+j)*(j?.12:.06))-g.rotation.y)*(still?1:.15)});
+  glide=fin?glide+Math.min(.1,t-was)*1.5:0;was=t;const cx=fin?v.x+(still?7:(35.6+glide)%64-32):v.x+clamp(pos)*3.6;mine.position.set(cx,cable(cx),CZ);mine.userData.b.rotation.z=(still?0:Math.sin(t*1.1)*.035)+clamp((want-pos)*.25,-.22,.22);
+  mine.rotation.y=(1-clamp(pos))*(near===0?turn:0)-.0;
+  others.forEach((o,j)=>{const x=156-((t*1.3+j*35.4)%212);o.position.set(x,cable(x),CZ-2.4);o.visible=fin||j<3&&Math.abs(x-cx)>8;o.userData.b.rotation.z=Math.sin(t+j)*.03});
+  const ex=pos>5?0:ease(Math.abs(pos-3)*1.5);agents.forEach(([o,d],j)=>{const s=1.04+ex*2.1+(still?0:Math.max(0,Math.sin(t*.8+j*1.7)-.9)*.9);o.position.set(d.x*s,2.75+d.y*Math.min(s,1.5)+ex*1.4,d.z*s);o.rotation.set(ex*j,ex*j*.7,0)});
+  const p=flag.geometry.attributes.position,q=flag.userData.p;for(let n=0;n<p.count;n++){const x=q[n*3]+1.7;p.setZ(n,Math.sin(x*1.9-t*4)*.13*x)}p.needsUpdate=true;flag.geometry.computeVertexNormals();
+  clouds.position.x=still?0:Math.sin(t*.04)*6;
+  spin.forEach(f=>f(t));
+  R.render(S,cam)};
+measure();
+const ro=new ResizeObserver(()=>{measure();if(still)frame(0)});ro.observe(document.body);
+addEventListener('resize',()=>{measure();if(still)frame(0)});
+document.fonts?.load(F(80)).then(()=>{redraw.forEach(f=>f());if(still)frame(0)});
+if(still){frame(0);addEventListener('scroll',()=>frame(0),{passive:true})}
+addEventListener('scroll',()=>nb.classList.toggle('off',more.getBoundingClientRect().top<innerHeight*.75),{passive:true});
+if(!still)R.setAnimationLoop(ms=>frame(ms));
+}catch(e){console.error(e);document.getElementById('night').remove();document.getElementById('me').hidden=false}
+else{document.getElementById('night').remove();document.getElementById('me').hidden=false}
+</script>
+</body>
+</html>
